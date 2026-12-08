@@ -716,3 +716,54 @@ html.lenis, html.lenis body { height: auto; }
 .mobile-menu-close::before,.mobile-menu-close::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;background:currentColor;border-radius:1px}
 .mobile-menu-close::before{transform:translate(-50%,-50%) rotate(45deg)}
 .mobile-menu-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* ===== Werbung hinter Einwilligung (nur neutrale Seiten, Jurist 306) ===== */
+/* ---- Cookie-Consent-Banner ---- */
+.cc-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
+  background: #fff; border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.08);
+  padding: 20px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: center; gap: 16px 24px;
+}
+.cc-banner[hidden] { display: none; }
+.cc-banner p {
+  margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--sub);
+  max-width: 560px; flex: 1 1 320px;
+}
+.cc-banner p a { color: var(--afd-blue-dark); text-decoration: underline; }
+.cc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cc-actions button {
+  border: none; border-radius: var(--radius-md); padding: 10px 20px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.cc-actions button:active { transform: scale(0.97); }
+.cc-actions [data-cc="accept"] { background: var(--bg-alt); color: var(--ink); border: 1.5px solid var(--ink); }
+.cc-actions [data-cc="accept"]:hover { background: var(--line); }
+.cc-actions [data-cc="reject"] { background: var(--bg-alt); color: var(--ink); border: 1.5px solid var(--ink); }
+.cc-actions [data-cc="reject"]:hover { background: var(--line); }
+
+/* ---- Anzeigenplätze (Höhe reserviert, damit nichts springt) ----
+   Die Plätze sind per hidden ausgeblendet, bis ads-config.js/consent.js sie freigeben.
+   Modus 'tcf': ads-config.js setzt html[data-ads-<position>] schon vor dem ersten Zeichnen,
+   dann steht die Höhe von Anfang an. Modus 'eigen': Freigabe erst nach der Wahl im Banner. */
+.ad-slot {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 20px 40px;
+}
+html[data-ads-oben] .ad-slot[data-ad-position="oben"][hidden],
+html[data-ads-unten] .ad-slot[data-ad-position="unten"][hidden] { display: block; }
+.ad-slot ins.adsbygoogle { display: block; height: 280px; overflow: hidden; }
+html[data-ads-oben] .ad-slot[data-ad-position="oben"]:not(:has(ins)),
+html[data-ads-unten] .ad-slot[data-ad-position="unten"]:not(:has(ins)) { min-height: 344px; }
+.ad-slot ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+.ad-slot .ad-label {
+  display: block; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--sub-2); margin-bottom: 6px; text-align: center;
+}
+
+.cc-open { padding-bottom: 0; }
+footer.site-footer .foot-bottom button[data-cookie-settings] { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--sub-2); cursor: pointer; text-decoration: underline; }
+
+.cc-actions button { min-width: 11.5rem; min-height: 44px; }
