@@ -16,12 +16,21 @@ document.documentElement.classList.add('js');
       src.src = video.getAttribute('data-src');
       src.type = 'video/mp4';
       video.appendChild(src);
-      video.addEventListener('canplay', function () { video.classList.add('on'); video.play().catch(function () {}); }, { once: true });
+      video.addEventListener('canplay', function () {
+        video.classList.add('on'); video.play().catch(function () {});
+        /* WCAG 2.2.2: bewegter Inhalt laesst sich anhalten */
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'hero-pause';
+        var set = function () { var p = video.paused; btn.textContent = p ? '\u25B6' : 'II'; btn.setAttribute('aria-label', p ? 'Animation abspielen' : 'Animation anhalten'); };
+        btn.addEventListener('click', function () { if (video.paused) video.play(); else video.pause(); });
+        video.addEventListener('play', set); video.addEventListener('pause', set); set();
+        video.closest('header').appendChild(btn);
+      }, { once: true });
       video.load();
     }
   }
 
-  /* FX: Lesefortschritt, Kopfzeilen-Schatten, Glanz folgt dem Zeiger auf Karten (nur ohne reduzierte Bewegung) */
+  /* FX: Lesefortschritt, Kopfzeilen-Schatten (nur ohne reduzierte Bewegung) */
   if (!reduced) {
     var bar = document.createElement('div');
     bar.className = 'fx-progress';
@@ -38,15 +47,6 @@ document.documentElement.classList.add('js');
         tick = false;
       });
     }, { passive: true });
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.addEventListener('pointermove', function (e) {
-        var c = e.target.closest && e.target.closest('.party-card, .teaser-card, .reason-row, .shop-box');
-        if (!c) return;
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      }, { passive: true });
-    }
   }
 
   /* Scroll-Reveal: Karten, Reihen, Abschnittsköpfe blenden beim Einscrollen ein */

@@ -767,3 +767,52 @@ html[data-ads-unten] .ad-slot[data-ad-position="unten"]:not(:has(ins)) { min-hei
 footer.site-footer .foot-bottom button[data-cookie-settings] { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--sub-2); cursor: pointer; text-decoration: underline; }
 
 .cc-actions button { min-width: 11.5rem; min-height: 44px; }
+
+/* ---- Redesign 08.12.: eine Illustrationsfamilie (Siebdruck), ruhige Typografie ---- */
+:root { --art-navy: #143561; --art-paper: #f2ede4; }
+header.hero { display: block; min-height: 0; padding: clamp(56px, 8vw, 112px) 0 0; background: var(--art-navy); }
+header.hero::after { content: none; }
+header.hero .inner { padding: 0 24px; position: relative; z-index: 1; }
+header.hero h1 { font-size: clamp(2.5rem, 8.4vw, 6.5rem); }
+header.hero .cta-row { margin-top: 32px; }
+header.hero .hero-media { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 8.2; margin-top: -2vw; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+header.hero .hero-media img, header.hero .hero-media video { object-position: 50% 100%; }
+header.hero .hero-media img { animation: none; }
+@media (max-width: 640px) { header.hero .hero-media { aspect-ratio: 1 / 1; margin-top: 0; } header.hero .hero-media img, header.hero .hero-media video { object-position: 58% 100%; } }
+.hero-pause { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(10,22,40,0.72); color: #fff; font: 600 0.8rem/1 var(--font); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.hero-pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.section-head::before, .section-head .kicker::before, .section-head .kicker::after { content: none; }
+.reason-row::after, .teaser-card::after, .party-card::after, .shop-box::after { content: none; }
+.reason-num { border: 0; width: 44px; height: auto; justify-content: flex-start; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; color: var(--alarm-red); }
+.reason-row:hover .reason-num { background: transparent; color: var(--alarm-red); }
+#auf-einen-blick .reason-row { grid-template-columns: 1fr; }
+#auf-einen-blick .reason-num { display: none; }
+
+.teaser-card .teaser-img { aspect-ratio: 3 / 2; border-bottom: 0; background: var(--art-navy); transition: transform 0.6s var(--ease); }
+.teaser-card { overflow: hidden; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .teaser-card:hover .teaser-img { transform: scale(1.035); } }
+
+.page-art { margin: 0 auto clamp(36px, 5vw, 56px); max-width: var(--maxw); border-radius: var(--radius-lg); overflow: hidden; background: var(--art-navy); }
+.page-art img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; }
+@media (max-width: 640px) { .page-art img { aspect-ratio: 3 / 2; } }
+main section:first-child:has(.page-art) { padding-top: clamp(20px, 3vw, 36px); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-art img { animation: art-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes art-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+  }
+}
+.art-hinweis { font-size: 0.8125rem; color: var(--sub); }
+/* Desktop: Altstadt schon im ersten Bildschirm; Druckrand des Bildes ausserhalb des Ausschnitts */
+header.hero .hero-media img, header.hero .hero-media video { transform: scale(1.025); transform-origin: 50% 100%; }
+@media (min-width: 900px) {
+  header.hero { padding-top: clamp(32px, 4.5vh, 64px); }
+  header.hero h1 { font-size: clamp(3.2rem, min(7vw, 10.5vh), 6rem); margin-bottom: 16px; }
+  header.hero p.sub { max-width: 900px; font-size: 1.3rem; }
+  header.hero .cta-row { margin-top: 24px; }
+  header.hero .hero-media { aspect-ratio: 16 / 7.4; margin-top: max(-9vw, -130px); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+  header.hero .inner { pointer-events: auto; }
+}
