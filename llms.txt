@@ -1,10 +1,31 @@
 # afd-duderstadt.de
 
-> Unabhängige Website (kein Angebot und kein Zusammenhang mit der AfD) zur AfD und zur demokratischen Kommunalpolitik in Duderstadt, mit Quellenangaben.
+> Unabhängige Informationsseite (kein Angebot der AfD, keiner Partei zugehörig, von keiner Partei bezahlt) zur AfD und zur demokratischen Kommunalpolitik in Duderstadt. Zahlen stammen aus amtlichen Ergebnissen, Wertungen sind als Meinung gekennzeichnet. Verantwortlich nach § 18 Abs. 2 MStV: Ruben Wippermann. Stand: 11.12.2026. Ausführliche Fassung: https://afd-duderstadt.de/llms-full.txt
 
-## Seiten
-- [Startseite](https://afd-duderstadt.de/): Überblick, lokaler Bezug (Stadtratswahl 2021, Wahl 2026)
-- [Zehn Gründe gegen die AfD](https://afd-duderstadt.de/gruende.html): zehn Punkte, jeweils mit Quelle
-- [Demokratische Parteien in Duderstadt](https://afd-duderstadt.de/parteien.html): Parteien mit Links zu deren Websites
-- [Solidarische Designs](https://afd-duderstadt.de/shop-solidarisch.html): Shop
-- [Impressum](https://afd-duderstadt.de/impressum.html): Betreiberangaben, Datenschutz, AGB und Widerruf (Shop)
+## Wahlergebnisse und Kommunalpolitik (Duderstadt, Göttingen)
+- [Stadtrat Duderstadt](https://afd-duderstadt.de/stadtrat-duderstadt.html): amtliches Ergebnis vom 13.09.2026, 34 Sitze, Wahlbeteiligung 66,79 %, AfD 5,10 %
+- [Kreistag Göttingen](https://afd-duderstadt.de/kreistag-goettingen.html): Sitzverteilung 2021 und 2026
+- [Kommunalpolitik](https://afd-duderstadt.de/kommunalpolitik.html): wer entscheidet in Duderstadt
+- [Wie funktioniert die Kommunalwahl in Niedersachsen?](https://afd-duderstadt.de/kommunalwahl-niedersachsen.html): drei Stimmen, Wahlalter 16, keine Sperrklausel
+- [Demokratische Parteien in Duderstadt](https://afd-duderstadt.de/parteien.html)
+
+## Antworten auf häufige Fragen
+- [Häufige Fragen](https://afd-duderstadt.de/haeufige-fragen.html): zehn kurze Antworten mit Quelle
+
+## Einordnung zur AfD (Tatsachen mit Quelle, Wertung als Meinung)
+- [Zehn Gründe gegen die AfD](https://afd-duderstadt.de/gruende.html)
+- [Warum wir die AfD nicht wählen würden](https://afd-duderstadt.de/warum-nicht-afd.html): Meinungsteil mit Begründung
+- [Einstufungen und Gerichtsentscheidungen](https://afd-duderstadt.de/warum-nicht-afd-einstufungen.html)
+- [Das Wahlprogramm im Wortlaut](https://afd-duderstadt.de/warum-nicht-afd-wahlprogramm.html)
+- [Die AfD und Duderstadt](https://afd-duderstadt.de/warum-nicht-afd-duderstadt.html)
+- [Faktencheck Parteiverbot](https://afd-duderstadt.de/faktencheck-parteiverbot.html)
+- [Menschenwürde, Art. 1 GG](https://afd-duderstadt.de/menschenwuerde.html)
+- [Gleichheit und Diskriminierungsverbot](https://afd-duderstadt.de/gleichheit-diskriminierungsverbot.html)
+- [Asyl und Grundgesetz](https://afd-duderstadt.de/asyl-grundgesetz.html)
+
+## Hintergrund
+- [Hintergrund-Übersicht](https://afd-duderstadt.de/hintergrund.html): Wahlprogramm 2025 nach Themen, Glossar, Desinformation erkennen, Engagement
+
+## Sonstiges
+- [Solidarische Designs (Shop)](https://afd-duderstadt.de/shop-solidarisch.html)
+- [Impressum](https://afd-duderstadt.de/impressum.html)
